@@ -92,6 +92,13 @@ function GooglePlayLink({ compact = false }: { compact?: boolean }) {
   );
 }
 
+const featured = [
+  ["Dailuno", "dailuno", "logo.png", "Scheduling", "Find an open slot and book your next client in seconds.", "support/", "privacy/"],
+  ["Rowumi", "rowumi", "icon.png", "Knitting", "Follow a chart and pick up right where you left off.", "support/", "privacy/"],
+  ["DuoViko", "duoviko", "img/logo.png", "Photo & video", "Turn before and after photos into a video or a client report.", "support-en.html", "privacy-en.html"],
+  ["Iron Rumble", "ironrumble", "icon.png", "Tank battles", "Take your tank squad into battle, even when you’re offline.", "", "privacy/"],
+];
+
 export default function Home() {
   return (
     <main>
@@ -106,6 +113,7 @@ export default function Home() {
         </a>
 
         <div className="nav-links">
+          <a href="#apps">Apps</a>
           <a href="#games">Games</a>
           <a href="#studio">Studio</a>
           <a href="#contact">Contact</a>
@@ -121,92 +129,36 @@ export default function Home() {
         </a>
       </nav>
 
-      <section className="hero" id="top">
-        <div className="hero-glow hero-glow--one" aria-hidden="true" />
-        <div className="hero-glow hero-glow--two" aria-hidden="true" />
-
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span /> Independent game studio · Ukraine
-          </p>
-          <h1>
-            We make
-            <span className="hero-word hero-word--lime">play</span>
-            feel <span className="hero-word hero-word--outline">alive.</span>
-          </h1>
-          <p className="hero-intro">
-            Colorful mobile worlds, satisfying puzzles, and kid-friendly
-            adventures made for the moments when you just want to play.
-          </p>
-
-          <div className="hero-actions">
-            <GooglePlayLink />
-            <a className="text-link" href="#games">
-              Meet the games <span aria-hidden="true">↓</span>
-            </a>
+      <section className="shelf" id="top" aria-label="PrimeStudio 3M">
+        <div className="shelf-inner">
+          <div className="headline">
+            <p><i /> Independent studio in Ukraine</p>
+            <h1>Make. Play.<br/><em>Repeat.</em></h1>
+            <div>Count a row, book a client, show your work or command a tank. Discover our mobile apps and games.</div>
+            <a href="#apps">Explore the collection <span aria-hidden="true">↓</span></a>
           </div>
-        </div>
-
-        <div className="hero-stage" aria-label="A selection of PrimeStudio 3M games">
-          <div className="stage-grid" aria-hidden="true" />
-          <div className="stage-orbit stage-orbit--outer" aria-hidden="true" />
-          <div className="stage-orbit stage-orbit--inner" aria-hidden="true" />
-
-          <div className="phone-card">
-            <div className="phone-top">
-              <span />
-              <span>PLAY MODE</span>
-              <span />
-            </div>
-            <div className="phone-screen">
-              <img
-                src="/games/pirate-cargo-shot.webp"
-                alt="Pirate Cargo Jam gameplay"
-                fetchPriority="high"
-              />
-            </div>
-            <div className="phone-caption">
-              <span>Pirate Cargo Jam</span>
-              <span aria-hidden="true">↗</span>
-            </div>
+          <div className="tiles" aria-label="Featured apps">
+            {featured.map(([title, slug, icon]) => (
+              <a key={slug} href={'/'+slug+'/'} aria-label={title}>
+                <img src={'/'+slug+'/'+icon} alt="" width="210" height="210"/>
+              </a>
+            ))}
           </div>
-
-          <div className="floating-icon floating-icon--one">
-            <img src="/games/odyssey.webp" alt="" />
-          </div>
-          <div className="floating-icon floating-icon--two">
-            <img src="/games/sticker-pop.webp" alt="" />
-          </div>
-          <div className="floating-icon floating-icon--three">
-            <img src="/games/zone-clash.webp" alt="" />
-          </div>
-          <div className="floating-icon floating-icon--four">
-            <img src="/games/mahjong.webp" alt="" />
-          </div>
-
-          <div className="stage-stamp" aria-hidden="true">
-            <span>FUN</span>
-            <span>STARTS HERE</span>
-          </div>
-        </div>
-
-        <div className="hero-foot">
-          <p>Scroll to explore</p>
-          <span className="scroll-line" aria-hidden="true" />
-          <p>Mobile games · Puzzles · Kids</p>
         </div>
       </section>
-
-      <section className="ticker" aria-label="Game genres">
-        <div className="ticker-track">
-          <span>PUZZLES</span><i>✦</i>
-          <span>ADVENTURES</span><i>✦</i>
-          <span>CREATIVITY</span><i>✦</i>
-          <span>STRATEGY</span><i>✦</i>
-          <span>PLAY FOR EVERYONE</span><i>✦</i>
-          <span aria-hidden="true">PUZZLES</span><i aria-hidden="true">✦</i>
-          <span aria-hidden="true">ADVENTURES</span><i aria-hidden="true">✦</i>
-          <span aria-hidden="true">CREATIVITY</span><i aria-hidden="true">✦</i>
+      <section id="apps" className="catalog section-shell">
+        <div className="signature"><h2>In the spotlight</h2><span>01 – 04</span></div>
+        <div className="releases">
+          {featured.map(([title, slug, icon, category, copy, support, privacy])=>(
+            <article key={slug}>
+              <a className="product" href={'/'+slug+'/'}>
+                <img src={'/'+slug+'/'+icon} width="68" height="68" alt="" />
+                <span>{category}</span><h3>{title} <b aria-hidden="true">↗</b></h3>
+                <p>{copy}</p>
+              </a>
+              <footer><a href={'/'+slug+'/'+support}>Support</a><a href={'/'+slug+'/'+privacy}>Privacy</a></footer>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -217,9 +169,7 @@ export default function Home() {
             <h2>Tap into a new world.</h2>
           </div>
           <p>
-            From relaxing tile matches to mythic defense and colorful kids’
-            creativity, every game begins with one simple goal: make play feel
-            good.
+            Try a quick puzzle, explore a hidden world or plan your next move in a strategy game.
           </p>
         </header>
 
@@ -310,8 +260,8 @@ export default function Home() {
 
         <div className="studio-stats">
           <div><strong>10+</strong><span>released games</span></div>
-          <div><strong>Android</strong><span>our home platform</span></div>
-          <div><strong>All ages</strong><span>playful by design</span></div>
+          <div><strong>Android</strong><span>and iOS</span></div>
+          <div><strong>Creative</strong><span>tools for makers</span></div>
           <div><strong>Independent</strong><span>small team, big energy</span></div>
         </div>
       </section>
@@ -341,7 +291,7 @@ export default function Home() {
           <span className="brand-mark" aria-hidden="true">P3</span>
           <span>PrimeStudio <strong>3M</strong></span>
         </a>
-        <p>Fun starts here — let’s play.</p>
+        <p>Mobile apps & games · Ukraine</p>
         <div className="footer-links">
           <a href={PLAY_URL} target="_blank" rel="noreferrer">Google Play ↗</a>
           <a href="mailto:playprimeaxe@gmail.com">Email</a>

@@ -93,6 +93,7 @@ function GooglePlayLink({ compact = false }: { compact?: boolean }) {
 }
 
 const featured = [
+  ["Toy Town Karting", "toy-town-karting", "icon.png", "Family racing", "Race around toy islands and bring lost treasures home to animal friends.", "support/", "privacy/"],
   ["Dailuno", "dailuno", "logo.png", "Scheduling", "Find an open slot and book your next client in seconds.", "support/", "privacy/"],
   ["Rowumi", "rowumi", "icon.png", "Knitting", "Follow a chart and pick up right where you left off.", "support/", "privacy/"],
   ["DuoViko", "duoviko", "img/logo.png", "Photo & video", "Turn before and after photos into a video or a client report.", "support-en.html", "privacy-en.html"],
@@ -134,11 +135,11 @@ export default function Home() {
           <div className="headline">
             <p><i /> Independent studio in Ukraine</p>
             <h1>Make. Play.<br/><em>Repeat.</em></h1>
-            <div>Count a row, book a client, show your work or command a tank. Discover our mobile apps and games.</div>
+            <div>Race a kart, count a row, book a client, show your work or command a tank. Discover our mobile apps and games.</div>
             <a href="#apps">Explore the collection <span aria-hidden="true">↓</span></a>
           </div>
           <div className="tiles" aria-label="Featured apps">
-            {featured.map(([title, slug, icon]) => (
+            {featured.slice(0, 4).map(([title, slug, icon]) => (
               <a key={slug} href={'/'+slug+'/'} aria-label={title}>
                 <img src={'/'+slug+'/'+icon} alt="" width="210" height="210"/>
               </a>
@@ -147,7 +148,7 @@ export default function Home() {
         </div>
       </section>
       <section id="apps" className="catalog section-shell">
-        <div className="signature"><h2>In the spotlight</h2><span>01 – 04</span></div>
+        <div className="signature"><h2>In the spotlight</h2><span>01 – 0{featured.length}</span></div>
         <div className="releases">
           {featured.map(([title, slug, icon, category, copy, support, privacy])=>(
             <article key={slug}>

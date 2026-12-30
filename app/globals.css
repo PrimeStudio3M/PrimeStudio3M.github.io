@@ -1554,3 +1554,7 @@ footer > p {
 .contact-section{overflow:clip}
 @media(max-width:1120px){.studio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-stats strong{font-size:clamp(16px,4.8vw,43px)}}
 @media(max-width:370px){.site-nav .nav-cta{font-size:10px;padding:8px}.brand{gap:6px;font-size:13px}.headline p{letter-spacing:0}}
+
+.releases article:nth-child(5){background:#b7dbff}
+@media(min-width:1140px){.releases{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1139px){.releases{grid-template-columns:repeat(2,1fr)}.releases article:last-child:nth-child(odd){grid-column:1/-1}}

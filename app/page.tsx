@@ -93,6 +93,7 @@ function GooglePlayLink({ compact = false }: { compact?: boolean }) {
 }
 
 const featured = [
+  ["Parkour Run", "parkour-run", "icon.png", "Obstacle courses · TV preview", "Jump across floating islands, dodge obstacles and race the clock with your TV remote.", "support.html", "privacy.html"],
   ["Toy Town Karting", "toy-town-karting", "icon.png", "Family racing", "Race around toy islands and bring lost treasures home to animal friends.", "support/", "privacy/"],
   ["Dailuno", "dailuno", "logo.png", "Scheduling", "Find an open slot and book your next client in seconds.", "support/", "privacy/"],
   ["Rowumi", "rowumi", "icon.png", "Knitting", "Follow a chart and pick up right where you left off.", "support/", "privacy/"],

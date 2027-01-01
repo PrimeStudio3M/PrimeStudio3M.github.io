@@ -8,6 +8,8 @@
 main{text-align:center;padding:22px;max-width:390px}i{display:block;margin:0 auto 28px;width:54px;aspect-ratio:1;border-radius:50%;box-shadow:inset -14px -8px #ffdbaf;transform:rotate(48deg)}h1{font:normal 31px Georgia;margin:12px}p{color:#cdc8db}iframe{width:100%;height:100%;border:0;position:fixed;inset:0;background:#17172e}button{font:inherit;padding:11px 26px;border-radius:24px;color:#251934;background:#ffdeb9;border:0}
 </style></head><body><main><i></i><h1>Закрытый просмотр</h1><p id="msg" role="status">Откройте полную ссылку из сообщения.</p><button hidden onclick="location.reload()">Попробовать снова</button></main>
 <script>
+// A pasted full invite may change only the fragment of an already open URL.
+addEventListener('hashchange',()=>location.reload());
 (async()=>{
  const clue=location.hash.slice(1),status=document.getElementById('msg');
  if(!/^[0-9a-f]{64}$/.test(clue))return;
@@ -15,13 +17,27 @@ main{text-align:center;padding:22px;max-width:390px}i{display:block;margin:0 aut
  try{
   status.textContent='Загружаем демо…';
   const secret=await crypto.subtle.importKey('raw',Uint8Array.from(clue.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt']);
-  const file=await fetch('./preview-8740301b440966.bin',{referrerPolicy:'no-referrer',credentials:'omit'});
+  const file=await fetch('./preview-8740301b440966.bin',{referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'});
   if(!file.ok)throw Error();
   const data=new Uint8Array(await file.arrayBuffer());
   const packed=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},secret,data.slice(12));
   const doc=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   const frame=document.createElement('iframe');
   frame.title='Демо';frame.referrerPolicy='no-referrer';frame.srcdoc=doc;
+  // Only an unlocked preview supplies its name and artwork.
+  frame.addEventListener('load',()=>{
+   const doc=frame.contentDocument;
+   const app=doc?.querySelector('meta[name="application-name"]');
+   if(!app)return;
+   frame.title=document.title=app.content;
+   for(const selector of ['link[rel="icon"]','link[rel="apple-touch-icon"]','meta[name="apple-mobile-web-app-title"]']){
+    const tag=doc.querySelector(selector);
+    if(tag&&(!tag.href||tag.href.startsWith('data:image/png;base64,'))){
+     document.head.querySelector(selector)?.remove();
+     document.head.append(tag.cloneNode());
+    }
+   }
+  },{once:true});
   document.body.replaceChildren(frame);
  }catch{
   status.textContent='Не удалось открыть демо. Проверьте соединение и скопируйте ссылку целиком.';
